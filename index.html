@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Demo Kartik Restro | Artisanal Coffee &amp; Hospitality</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#304f16",
+                        "on-surface-variant": "#43483d",
+                        "background": "#fcf9f6",
+                        "on-secondary-fixed-variant": "#653d1e",
+                        "tertiary": "#8a4d00",
+                        "outline": "#74796c",
+                        "surface-tint": "#47672c",
+                        "surface-variant": "#e5e2e0",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#31302f",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#acd28a",
+                        "outline-variant": "#c3c8b9",
+                        "surface": "#fcf9f6",
+                        "on-tertiary-fixed-variant": "#6b3b00",
+                        "tertiary-fixed-dim": "#ffb876",
+                        "on-surface": "#1c1c1b",
+                        "cream-bg": "#EBF2E5",
+                        "secondary": "#805533",
+                        "on-primary-container": "#f9ffec",
+                        "inverse-on-surface": "#f3f0ee",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e5e2e0",
+                        "secondary-fixed-dim": "#f4bb92",
+                        "surface-container": "#f0edeb",
+                        "surface-muted": "#F4F7F1",
+                        "primary-container": "#5c7e40",
+                        "primary": "#44652a",
+                        "surface-dim": "#dcd9d7",
+                        "primary-fixed-dim": "#acd28a",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#794e2e",
+                        "surface-bright": "#fcf9f6",
+                        "surface-container-high": "#ebe8e5",
+                        "on-primary-fixed": "#0c2000",
+                        "on-tertiary-fixed": "#2d1600",
+                        "tertiary-fixed": "#ffdcc0",
+                        "tertiary-container": "#ad6200",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#fdc39a",
+                        "on-secondary-fixed": "#301400",
+                        "on-tertiary-container": "#fffbff",
+                        "on-background": "#1c1c1b",
+                        "secondary-fixed": "#ffdcc5",
+                        "surface-container-low": "#f6f3f1",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#c7efa4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "unit": "8px",
+                        "section-gap": "120px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["DM Sans"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "headline-sm": ["DM Sans"],
+                        "headline-md": ["DM Sans"],
+                        "label-caps": ["DM Sans"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "label-caps": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .texture-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.04;
+            background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+            z-index: 9999;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        #cart-drawer {
+            transform: translateX(100%);
+            transition: transform 0.35s ease;
+        }
+        #cart-drawer.open {
+            transform: translateX(0);
+        }
+        #cart-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        #cart-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+        }
+        #mobile-menu.open {
+            max-height: 400px;
+        }
+        .toast {
+            animation: toast-in 0.3s ease forwards, toast-out 0.3s ease forwards 2.7s;
+        }
+        @keyframes toast-in {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes toast-out {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(16px); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed overflow-x-hidden">
+<div class="texture-overlay"></div>
+
+<!-- Toast container -->
+<div class="fixed bottom-6 right-6 z-[10000] flex flex-col gap-3 items-end" id="toast-container"></div>
+
+<!-- TopNavBar -->
+<header class="bg-surface/90 backdrop-blur-sm docked full-width top-0 sticky z-50 shadow-sm transition-all duration-300">
+<nav class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<a class="font-display-lg text-headline-md font-bold text-primary leading-tight" href="#home">Demo Kartik<span class="block text-xs tracking-[0.25em] font-label-caps text-secondary">RESTRO</span></a>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-primary border-b-2 border-primary pb-1 font-headline-sm text-[16px] transition-colors" href="#home">Home</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-headline-sm text-[16px]" href="#menu">Menu</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-headline-sm text-[16px]" href="#gallery">Gallery</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-headline-sm text-[16px]" href="#location">Location</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-headline-sm text-[16px]" href="#about">About</a>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Open cart" class="relative w-11 h-11 rounded-full flex items-center justify-center hover:bg-primary/10 transition-colors" id="cart-toggle" type="button">
+<span class="material-symbols-outlined text-on-surface">shopping_bag</span>
+<span class="absolute -top-1 -right-1 bg-tertiary text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center" id="cart-count">0</span>
+</button>
+<a href="#home" class="hidden sm:inline-flex bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-caps hover:bg-primary-container hover:text-on-primary-container scale-95 active:scale-90 transition-all duration-200 shadow-lg shadow-primary/20">
+                Reserve Now
+            </a>
+<button aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle menu" class="md:hidden w-11 h-11 rounded-full flex items-center justify-center hover:bg-primary/10 transition-colors" id="mobile-menu-toggle" type="button">
+<span class="material-symbols-outlined" id="mobile-menu-icon">menu</span>
+</button>
+</div>
+</nav>
+<div class="md:hidden px-margin-mobile" id="mobile-menu">
+<div class="flex flex-col gap-1 pb-4 border-t border-outline-variant/30 pt-4">
+<a class="py-2 text-on-surface font-headline-sm" href="#home" onclick="closeMobileMenu()">Home</a>
+<a class="py-2 text-on-surface-variant font-headline-sm" href="#menu" onclick="closeMobileMenu()">Menu</a>
+<a class="py-2 text-on-surface-variant font-headline-sm" href="#gallery" onclick="closeMobileMenu()">Gallery</a>
+<a class="py-2 text-on-surface-variant font-headline-sm" href="#location" onclick="closeMobileMenu()">Location</a>
+<a class="py-2 text-on-surface-variant font-headline-sm" href="#about" onclick="closeMobileMenu()">About</a>
+<a class="mt-2 bg-primary text-on-primary px-6 py-3 rounded-full font-label-caps w-full text-center block" href="#home" onclick="closeMobileMenu()">Reserve Now</a>
+</div>
+</div>
+</header>
+
+<!-- Shopping Cart Drawer Layer -->
+<div class="fixed inset-0 z-[60] bg-black/50 transition-opacity opacity-0 pointer-events-none" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="fixed top-0 right-0 h-full w-full max-w-md bg-surface shadow-2xl z-[70] flex flex-col" id="cart-drawer">
+    <div class="p-6 border-b border-outline-variant/30 flex justify-between items-center">
+        <h3 class="font-display-lg text-headline-sm text-on-surface">Your Selected Items</h3>
+        <button class="w-10 h-10 rounded-full hover:bg-outline-variant/20 flex items-center justify-center" onclick="toggleCart()">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-6 space-y-4" id="cart-items-list">
+        <!-- Injected via Script -->
+        <p class="text-on-surface-variant italic text-sm text-center py-8">Your cart container is completely empty.</p>
+    </div>
+    
+    <!-- FORMSPREE ORDER ENGINE CHECKOUT FORM -->
+    <div class="p-6 border-t border-outline-variant/30 bg-surface-container-low hidden" id="checkout-form-container">
+        <form id="order-form" action="https://formspree.io/f/xzdnrlaz" method="POST" onsubmit="return handleOrderSubmission(event)" class="space-y-3">
+            <input type="hidden" name="ordered_items" id="form-items-hidden">
+            <input type="hidden" name="total_amount" id="form-total-hidden">
+            <div>
+                <label class="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider block mb-1">Full Name</label>
+                <input type="text" name="customer_name" required placeholder="Alex Mercer" class="w-full bg-surface border border-outline-variant/40 rounded-xl px-4 py-2 text-sm">
+            </div>
+            <div>
+                <label class="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider block mb-1">Email Address</label>
+                <input type="email" name="customer_email" required placeholder="alex@example.com" class="w-full bg-surface border border-outline-variant/40 rounded-xl px-4 py-2 text-sm">
+            </div>
+            <button type="submit" class="w-full bg-tertiary text-white py-3 rounded-full font-headline-sm shadow-md mt-2 hover:brightness-110 transition-all">
+                Submit &amp; Schedule Order (<span id="cart-total-display">₹0</span>)
+            </button>
+        </form>
+    </div>
+</div>
+
+<main>
+<!-- Hero & Live Reservation Section combined at the very start -->
+<section class="relative min-h-[950px] flex items-center py-20 overflow-hidden" id="home">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1600&auto=format&fit=crop')"></div>
+<div class="absolute inset-0 bg-black/55"></div>
+</div>
+<div class="relative z-10 w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-white grid lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-7 space-y-6">
+        <span class="inline-block px-4 py-1 rounded-full bg-primary/20 backdrop-blur-md border border-white/20 font-label-caps text-white uppercase tracking-widest">Est. 2024</span>
+        <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg leading-tight">Welcome to Demo Kartik Restro</h1>
+        <p class="font-body-lg text-white/90 max-w-lg">
+            Where India's most trusted artisanal flavors meet the comforting warmth of a home-like atmosphere. Experience every sip as a story of craftsmanship.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-4">
+            <a class="bg-primary text-white px-8 py-4 rounded-full font-headline-sm text-lg hover:bg-primary-container transition-all flex items-center gap-2 group" href="#menu">
+                Explore Menu
+                <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
+            <a class="bg-white/10 backdrop-blur-md border border-white/30 text-white px-8 py-4 rounded-full font-headline-sm text-lg hover:bg-white/20 transition-all" href="#location">Find Us</a>
+        </div>
+    </div>
+    
+    <!-- LANDING PAGE RESERVATION ENGINE AT THE VERY START -->
+    <div class="lg:col-span-5 bg-surface text-on-surface p-6 sm:p-8 rounded-[2rem] shadow-2xl border border-outline-variant/30">
+        <div class="mb-6">
+            <span class="text-primary text-xs uppercase tracking-widest font-bold block mb-1">Instant Access</span>
+            <h3 class="font-display-lg text-headline-sm font-bold">Reserve A Table</h3>
+        </div>
+        <form id="booking-form" action="https://formspree.io/f/xzdnrlaz" method="POST" onsubmit="return handleFormSubmission(event)" class="space-y-4">
+            <div class="space-y-1">
+                <label class="text-xs font-semibold tracking-wider text-on-surface-variant uppercase">Full Name</label>
+                <input class="w-full bg-surface-container border border-outline-variant/40 rounded-xl px-4 py-2.5 text-sm focus:border-primary" name="name" required placeholder="Your Name" type="text"/>
+            </div>
+            <div class="space-y-1">
+                <label class="text-xs font-semibold tracking-wider text-on-surface-variant uppercase">Email Address</label>
+                <input class="w-full bg-surface-container border border-outline-variant/40 rounded-xl px-4 py-2.5 text-sm focus:border-primary" name="email" required placeholder="yourname@example.com" type="email"/>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="space-y-1">
+                    <label class="text-xs font-semibold tracking-wider text-on-surface-variant uppercase">Date</label>
+                    <input class="w-full bg-surface-container border border-outline-variant/40 rounded-xl px-4 py-2.5 text-sm focus:border-primary" id="booking-date" name="date" required type="date"/>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-xs font-semibold tracking-wider text-on-surface-variant uppercase">Time</label>
+                    <select class="w-full bg-surface-container border border-outline-variant/40 rounded-xl px-4 py-2.5 text-sm focus:border-primary" name="time" required>
+                        <option value="6:00 PM">6:00 PM</option>
+                        <option value="7:00 PM">7:00 PM</option>
+                        <option value="8:00 PM">8:00 PM</option>
+                        <option value="9:00 PM">9:00 PM</option>
+                    </select>
+                </div>
+            </div>
+            <div class="space-y-1">
+                <label class="text-xs font-semibold tracking-wider text-on-surface-variant uppercase">Party Size</label>
+                <select class="w-full bg-surface-container border border-outline-variant/40 rounded-xl px-4 py-2.5 text-sm focus:border-primary" name="guests" required>
+                    <option value="2 People">2 People</option>
+                    <option value="4 People">4 People</option>
+                    <option value="6 People">6 People</option>
+                    <option value="8 People">8 People</option>
+                </select>
+            </div>
+            <button class="w-full bg-primary hover:bg-primary-container text-on-primary hover:text-on-primary-container font-headline-sm py-3.5 rounded-full shadow-md mt-4 transition-all duration-200" type="submit">
+                Confirm Reservation Table
+            </button>
+        </form>
+    </div>
+</div>
+</section>
+
+<!-- About Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface overflow-hidden" id="about">
+<div class="max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div class="relative order-2 md:order-1">
+<div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl relative">
+<img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"/>
+</div>
+<div class="absolute -bottom-8 -right-8 bg-cream-bg p-8 rounded-2xl shadow-xl hidden lg:block border border-outline-variant/30">
+<p class="text-primary font-display-lg text-4xl font-bold mb-1">1+</p>
+<p class="font-label-caps text-secondary">Years of Excellence</p>
+</div>
+</div>
+<div class="order-1 md:order-2">
+<h6 class="font-label-caps text-primary mb-4 tracking-[0.2em] uppercase">The Heart of Hospitality</h6>
+<h2 class="font-display-lg text-headline-md md:text-[48px] md:leading-[56px] text-on-surface mb-8">Great Taste Meets a Home-like Atmosphere</h2>
+<div class="space-y-6 text-on-surface-variant font-body-lg">
+<p>
+    Demo Kartik Restro is a fast-growing, home-grown Indian coffee brand redefining everyday café experiences through affordable premium coffee and thoughtfully crafted menus.
+</p>
+<p>
+    Loved by students, professionals, and coffee purists alike, our spaces are designed to be your second home. We balance scientific precision in brewing with the artistic finesse of hand-crafted hospitality.
+</p>
+</div>
+<div class="mt-12 grid grid-cols-2 gap-6">
+<div class="p-6 rounded-2xl bg-surface-muted border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary text-3xl mb-4">coffee_maker</span>
+<h4 class="font-headline-sm text-lg mb-2">Quality</h4>
+<p class="text-sm">High-grade ingredients &amp; consistent standards.</p>
+</div>
+<div class="p-6 rounded-2xl bg-surface-muted border border-outline-variant/20">
+<span class="material-symbols-outlined text-secondary text-3xl mb-4">home</span>
+<h4 class="font-headline-sm text-lg mb-2">Warmth</h4>
+<p class="text-sm">A feeling of home in every store we operate.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Menu Section -->
+<section class="py-section-gap bg-surface-container-low px-margin-mobile md:px-margin-desktop" id="menu">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h6 class="font-label-caps text-primary mb-4 tracking-[0.2em] uppercase">Artisanal Craft</h6>
+<h2 class="font-display-lg text-headline-md md:text-5xl text-on-surface mb-6">Our Signature Selection</h2>
+<p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto">
+    Experience the refined chocolate-cacao notes of our signature blend, crafted exclusively for the discerning palate.
+</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Espresso -->
+<div class="group bg-surface rounded-[2rem] p-4 transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="aspect-square rounded-[1.5rem] overflow-hidden mb-6 relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<span class="text-white font-label-caps">Signature Blend</span>
+</div>
+</div>
+<div class="px-4 pb-4">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-xl text-on-surface">Classic Espresso</h3>
+<span class="text-tertiary font-label-caps text-lg">₹149</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Intense, rich, and full-bodied with notes of dark chocolate and caramel. Perfect for the purist.</p>
+<button class="add-to-cart-btn w-full py-3 rounded-xl border border-secondary text-secondary font-headline-sm text-sm hover:bg-secondary hover:text-white transition-all cursor-pointer" onclick="addToCart('Classic Espresso', 149)" type="button">Order Now</button>
+</div>
+</div>
+<!-- Latte -->
+<div class="group bg-surface rounded-[2rem] p-4 transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="aspect-square rounded-[1.5rem] overflow-hidden mb-6 relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<span class="text-white font-label-caps">Hand-Crafted</span>
+</div>
+</div>
+<div class="px-4 pb-4">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-xl text-on-surface">Velvet Latte</h3>
+<span class="text-tertiary font-label-caps text-lg">₹189</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Silky smooth steamed milk over our signature espresso blend with artisanal latte art.</p>
+<button class="add-to-cart-btn w-full py-3 rounded-xl border border-secondary text-secondary font-headline-sm text-sm hover:bg-secondary hover:text-white transition-all cursor-pointer" onclick="addToCart('Velvet Latte', 189)" type="button">Order Now</button>
+</div>
+</div>
+<!-- Cappuccino -->
+<div class="group bg-surface rounded-[2rem] p-4 transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="aspect-square rounded-[1.5rem] overflow-hidden mb-6 relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=800&q=80"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<span class="text-white font-label-caps">Barista's Choice</span>
+</div>
+</div>
+<div class="px-4 pb-4">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-xl text-on-surface">Cloud Cappuccino</h3>
+<span class="text-tertiary font-label-caps text-lg">₹179</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">A bold espresso base topped with a thick, airy layer of micro-foam and a dusting of cacao.</p>
+<button class="add-to-cart-btn w-full py-3 rounded-xl border border-secondary text-secondary font-headline-sm text-sm hover:bg-secondary hover:text-white transition-all cursor-pointer" onclick="addToCart('Cloud Cappuccino', 179)" type="button">Order Now</button>
+</div>
+</div>
+<!-- Cold Brew -->
+<div class="group bg-surface rounded-[2rem] p-4 transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="aspect-square rounded-[1.5rem] overflow-hidden mb-6 relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?q=80&w=800&auto=format&fit=crop"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<span class="text-white font-label-caps">Slow Steeped</span>
+</div>
+</div>
+<div class="px-4 pb-4">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-xl text-on-surface">Iced Cold Brew</h3>
+<span class="text-tertiary font-label-caps text-lg">₹169</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Steeped for 18 hours for a smooth, low-acid finish, served over ice.</p>
+<button class="add-to-cart-btn w-full py-3 rounded-xl border border-secondary text-secondary font-headline-sm text-sm hover:bg-secondary hover:text-white transition-all cursor-pointer" onclick="addToCart('Iced Cold Brew', 169)" type="button">Order Now</button>
+</div>
+</div>
+<!-- Croissant -->
+<div class="group bg-surface rounded-[2rem] p-4 transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="aspect-square rounded-[1.5rem] overflow-hidden mb-6 relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=800&auto=format&fit=crop"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<span class="text-white font-label-caps">Baked Daily</span>
+</div>
+</div>
+<div class="px-4 pb-4">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-xl text-on-surface">Butter Croissant</h3>
+<span class="text-tertiary font-label-caps text-lg">₹129</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Flaky, buttery layers baked fresh every morning in-house.</p>
+<button class="add-to-cart-btn w-full py-3 rounded-xl border border-secondary text-secondary font-headline-sm text-sm hover:bg-secondary hover:text-white transition-all cursor-pointer" onclick="addToCart('Butter Croissant', 129)" type="button">Order Now</button>
+</div>
+</div>
+<!-- Cheesecake -->
+<div class="group bg-surface rounded-[2rem] p-4 transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="aspect-square rounded-[1.5rem] overflow-hidden mb-6 relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=800&auto=format&fit=crop"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<span class="text-white font-label-caps">House Special</span>
+</div>
+</div>
+<div class="px-4 pb-4">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-xl text-on-surface">Berry Cheesecake</h3>
+<span class="text-tertiary font-label-caps text-lg">₹219</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Rich and creamy baked cheesecake topped with fresh seasonal berries.</p>
+<button class="add-to-cart-btn w-full py-3 rounded-xl border border-secondary text-secondary font-headline-sm text-sm hover:bg-secondary hover:text-white transition-all cursor-pointer" onclick="addToCart('Berry Cheesecake', 219)" type="button">Order Now</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Gallery Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface" id="gallery">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h6 class="font-label-caps text-primary mb-4 tracking-[0.2em] uppercase">Inside Our Walls</h6>
+<h2 class="font-display-lg text-headline-md md:text-5xl text-on-surface mb-6">A Look Around Demo Kartik Restro</h2>
+<p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto">Take a look inside our spaces.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[180px] md:auto-rows-[220px]">
+<div class="relative rounded-2xl overflow-hidden row-span-2 col-span-2">
+<img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=800&auto=format&fit=crop"/>
+</div>
+<div class="relative rounded-2xl overflow-hidden">
+<img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=800&auto=format&fit=crop"/>
+</div>
+<div class="relative rounded-2xl overflow-hidden">
+<img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800&auto=format&fit=crop"/>
+</div>
+<div class="relative rounded-2xl overflow-hidden">
+<img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?q=80&w=800&auto=format&fit=crop"/>
+</div>
+<div class="relative rounded-2xl overflow-hidden">
+<img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=800&auto=format&fit=crop"/>
+</div>
+<div class="relative rounded-2xl overflow-hidden col-span-2">
+<img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=800&auto=format&fit=crop"/>
+</div>
+</div>
+</div>
+</section>
+
+<!-- NEW LOCATION & HOURS SECTION CONTAINER (FIXED EMBED MAP) -->
+<section class="py-section-gap bg-surface-container-low px-margin-mobile md:px-margin-desktop border-t border-outline-variant/20" id="location">
+    <div class="max-w-container-max mx-auto">
+        <div class="text-center mb-16">
+            <h6 class="font-label-caps text-primary mb-4 tracking-[0.2em] uppercase">Visit Our Cafe</h6>
+            <h2 class="font-display-lg text-headline-md md:text-5xl text-on-surface mb-6">Find Us &amp; Opening Hours</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-5 space-y-8">
+                <div class="flex items-start gap-4">
+                    <span class="material-symbols-outlined text-primary text-3xl">location_on</span>
+                    <div>
+                        <h4 class="font-headline-sm text-lg font-bold mb-1">Our Address</h4>
+                        <p class="text-on-surface-variant font-light">12, Gourmet Boulevards, Sector 15, Faridabad, Haryana, India</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <span class="material-symbols-outlined text-primary text-3xl">schedule</span>
+                    <div>
+                        <h4 class="font-headline-sm text-lg font-bold mb-1">Operational Hours</h4>
+                        <p class="text-on-surface-variant font-light">Monday — Friday: 8:00 AM — 10:00 PM</p>
+                        <p class="text-on-surface-variant font-light">Saturday — Sunday: 9:00 AM — 11:00 PM</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <span class="material-symbols-outlined text-primary text-3xl">call</span>
+                    <div>
+                        <h4 class="font-headline-sm text-lg font-bold mb-1">Get In Touch</h4>
+                        <p class="text-on-surface-variant font-light">Phone: +91 98765 43210</p>
+                        <p class="text-on-surface-variant font-light">Email: desk@demokartikrestro.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FIXED INTERACTIVE EMBED MAP IFRAME LAYER -->
+            <div class="lg:col-span-7 aspect-[16/9] rounded-[2rem] overflow-hidden border border-outline-variant/30 shadow-xl">
+                <iframe src="https://maps.google.com/maps?q=Faridabad,%20Haryana&t=&z=13&ie=UTF8&iwloc=&output=embed" class="w-full h-full border-0 brightness-[0.9] contrast-[1.1]" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface" id="testimonials">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h6 class="font-label-caps text-primary mb-4 tracking-[0.2em] uppercase">Guest Stories</h6>
+<h2 class="font-display-lg text-headline-md md:text-5xl text-on-surface mb-6">What People Say About Us</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-surface-container-low p-8 rounded-3xl border border-outline-variant/20 shadow-sm">
+<div class="flex text-tertiary mb-4">
+<span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span>
+</div>
+<p class="text-on-surface-variant mb-6">"My favorite corner to work from. The cappuccino is consistently good and the staff remembers my order."</p>
+<div class="flex items-center gap-3">
+<img alt="Guest avatar" class="w-11 h-11 rounded-full object-cover" src="https://i.pravatar.cc/100?img=32"/>
+<div>
+<p class="font-headline-sm text-sm">Ananya R.</p>
+<p class="text-xs text-on-surface-variant">Regular Guest</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 rounded-3xl border border-outline-variant/20 shadow-sm">
+<div class="flex text-tertiary mb-4">
+<span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span>
+</div>
+<p class="text-on-surface-variant mb-6">"Booked a table for a birthday get-together, reservation was smooth and the staff had a small surprise ready for us."</p>
+<div class="flex items-center gap-3">
+<img alt="Guest avatar" class="w-11 h-11 rounded-full object-cover" src="https://i.pravatar.cc/100?img=15"/>
+<div>
+<p class="font-headline-sm text-sm">Rohan K.</p>
+<p class="text-xs text-on-surface-variant">Faridabad</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 rounded-3xl border border-outline-variant/20 shadow-sm">
+<div class="flex text-tertiary mb-4">
+<span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star_half</span>
+</div>
+<p class="text-on-surface-variant mb-6">"The cold brew is the best in the neighbourhood, and the croissants sell out early for a reason."</p>
+<div class="flex items-center gap-3">
+<img alt="Guest avatar" class="w-11 h-11 rounded-full object-cover" src="https://i.pravatar.cc/100?img=47"/>
+<div>
+<p class="font-headline-sm text-sm">Simran K.</p>
+<p class="text-xs text-on-surface-variant">Student</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="bg-surface border-t border-outline-variant/20 py-12 text-sm text-on-surface-variant">
+    <div class="max-w-7xl mx-auto px-6 text-center text-xs font-light">
+        &copy; 2026 Demo Kartik Restro. All rights reserved globally. Designed for flawless UI/UX performance.
+    </div>
+</footer>
+
+<script>
+    // Set dynamic minimum date picker boundary configuration
+    const datePicker = document.getElementById('booking-date');
+    if(datePicker) {
+        const today = new Date().toISOString().split('T')[0];
+        datePicker.min = today;
+    }
+
+    // Core Cart Storage Engine Layout Array
+    let cart = [];
+
+    // Mobile Navigation Controls
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuToggle) {
+        mobileMenuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            const icon = document.getElementById('mobile-menu-icon');
+            icon.textContent = mobileMenu.classList.contains('open') ? 'close' : 'menu';
+        });
+    }
+    function closeMobileMenu() {
+        if(mobileMenu) mobileMenu.classList.remove('open');
+        const icon = document.getElementById('mobile-menu-icon');
+        if(icon) icon.textContent = 'menu';
+    }
+
+    // Cart Navigation Interface Loops
+    function toggleCart() {
+        document.getElementById('cart-drawer').classList.toggle('open');
+        document.getElementById('cart-overlay').classList.toggle('open');
+    }
+
+    document.getElementById('cart-toggle').addEventListener('click', toggleCart);
+
+    function addToCart(name, price) {
+        const existingItem = cart.find(item => item.name === name);
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({ name, price, quantity: 1 });
+        }
+        updateCartUI();
+        // Fire custom alert verification feedback notice
+        createToastNotification("Item Added!", `${name} has been added to your order cart.`);
+    }
+
+    function changeQuantity(name, amount) {
+        const item = cart.find(item => item.name === name);
+        if (item) {
+            item.quantity += amount;
+            if (item.quantity <= 0) {
+                cart = cart.filter(i => i.name !== name);
+            }
+        }
+        updateCartUI();
+    }
+
+    function updateCartUI() {
+        const countBadge = document.getElementById('cart-count');
+        const listContainer = document.getElementById('cart-items-list');
+        const checkoutForm = document.getElementById('checkout-form-container');
+        const totalDisplay = document.getElementById('cart-total-display');
+        
+        const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+        countBadge.textContent = totalItems;
+
+        if (cart.length === 0) {
+            listContainer.innerHTML = '<p class="text-on-surface-variant italic text-sm text-center py-8">Your cart container is completely empty.</p>';
+            checkoutForm.classList.add('hidden');
+            return;
+        }
+
+        checkoutForm.classList.remove('hidden');
+        let totalCash = 0;
+
+        listContainer.innerHTML = cart.map(item => {
+            const sum = item.price * item.quantity;
+            totalCash += sum;
+            return `
+                <div class="flex justify-between items-center bg-surface-container border border-outline-variant/30 p-4 rounded-xl">
+                    <div class="flex-1">
+                        <h4 class="font-headline-sm text-sm text-on-surface">${item.name}</h4>
+                        <p class="text-xs text-primary font-medium mt-0.5">₹${item.price} &times; ${item.quantity}</p>
+                    </div>
+                    <div class="flex items-center gap-2 border border-outline-variant/40 rounded-full bg-surface px-2 py-1 shadow-sm shrink-0">
+                        <button class="qty-btn text-xs font-bold w-6 h-6 rounded-full hover:bg-outline-variant/20 transition-all cursor-pointer flex items-center justify-center" onclick="changeQuantity('${item.name}', -1)">-</button>
+                        <span class="text-xs font-semibold w-4 text-center">${item.quantity}</span>
+                        <button class="qty-btn text-xs font-bold w-6 h-6 rounded-full hover:bg-outline-variant/20 transition-all cursor-pointer flex items-center justify-center" onclick="changeQuantity('${item.name}', 1)">+</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        totalDisplay.textContent = `₹${totalCash}`;
+        
+        // Sync payload configurations inside the hidden fields before formspree transits
+        document.getElementById('form-items-hidden').value = cart.map(i => `${i.name} (Qty: ${i.quantity})`).join(', ');
+        document.getElementById('form-total-hidden').value = `₹${totalCash}`;
+    }
+
+    // Dynamic UI Toast Notice Generation Loop
+    function createToastNotification(title, description) {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = "toast glass-overlay border border-primary/40 shadow-2xl px-5 py-4 flex items-start gap-3 max-w-sm rounded-2xl text-on-surface bg-white/95 backdrop-blur-md z-[10000]";
+        toast.innerHTML = `
+            <span class="material-symbols-outlined text-primary text-2xl mt-0.5">celebration</span>
+            <div>
+                <p class="font-headline-sm text-sm font-semibold">${title}</p>
+                <p class="text-xs text-on-surface-variant mt-0.5">${description}</p>
+            </div>
+        `;
+        container.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+
+    // Intercept Reservation Form Submission
+    function handleFormSubmission(event) {
+        event.preventDefault();
+        const form = document.getElementById('booking-form');
+        createToastNotification("Booking Request Processing...", "Routing table parameters securely to the manager inbox.");
+        setTimeout(() => { form.submit(); }, 1800);
+        return false;
+    }
+
+    // Intercept Order Checkout Form Submission
+    function handleOrderSubmission(event) {
+        event.preventDefault();
+        const form = document.getElementById('order-form');
+        createToastNotification("Order Scheduled!", "Your cart checkout bundle is routing to the manager endpoint now.");
+        setTimeout(() => { 
+            cart = []; 
+            updateCartUI(); 
+            toggleCart(); 
+            form.submit(); 
+        }, 1800);
+        return false;
+    }
+</script>
+</body>
+</html>
